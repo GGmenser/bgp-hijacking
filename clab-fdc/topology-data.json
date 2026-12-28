@@ -1,0 +1,774 @@
+{
+  "name": "fdc",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-7794d7cd951c",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFNwf65rg1bwhaFwbVEf883uFoo9rqfnDsk9GYjE7RLA","ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGkDqPLNLIvm/FZRVaelVdA3+xY0PUV8Beqh1DqYLxge8MN8W4z9irKE6n9Y9FtzUUKIwnBSGD3kCH589M4bYUg="],
+  "nodes": {
+    "attacker": {
+      "index": "0",
+      "shortname": "attacker",
+      "longname": "clab-fdc-attacker",
+      "fqdn": "attacker.fdc.io",
+      "group": "attacker",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/attacker",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.2.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.99",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::c",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "attacker",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/attacker",
+        "clab-node-longname": "clab-fdc-attacker",
+        "clab-node-name": "attacker",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+      ]
+    },
+    "host11": {
+      "index": "1",
+      "shortname": "host11",
+      "longname": "clab-fdc-host11",
+      "fqdn": "host11.fdc.io",
+      "group": "server",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host11",
+      "kind": "linux",
+      "image": "wbitt/network-multitool:alpine-minimal",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.8",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::d",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "server",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host11",
+        "clab-node-longname": "clab-fdc-host11",
+        "clab-node-name": "host11",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "host12": {
+      "index": "2",
+      "shortname": "host12",
+      "longname": "clab-fdc-host12",
+      "fqdn": "host12.fdc.io",
+      "group": "server",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host12",
+      "kind": "linux",
+      "image": "wbitt/network-multitool:alpine-minimal",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.9",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::e",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "server",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host12",
+        "clab-node-longname": "clab-fdc-host12",
+        "clab-node-name": "host12",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "host21": {
+      "index": "3",
+      "shortname": "host21",
+      "longname": "clab-fdc-host21",
+      "fqdn": "host21.fdc.io",
+      "group": "server",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host21",
+      "kind": "linux",
+      "image": "wbitt/network-multitool:alpine-minimal",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.10",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::f",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "server",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host21",
+        "clab-node-longname": "clab-fdc-host21",
+        "clab-node-name": "host21",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "host22": {
+      "index": "4",
+      "shortname": "host22",
+      "longname": "clab-fdc-host22",
+      "fqdn": "host22.fdc.io",
+      "group": "server",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host22",
+      "kind": "linux",
+      "image": "wbitt/network-multitool:alpine-minimal",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.13",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::10",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "server",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host22",
+        "clab-node-longname": "clab-fdc-host22",
+        "clab-node-name": "host22",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "host31": {
+      "index": "5",
+      "shortname": "host31",
+      "longname": "clab-fdc-host31",
+      "fqdn": "host31.fdc.io",
+      "group": "server",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host31",
+      "kind": "linux",
+      "image": "wbitt/network-multitool:alpine-minimal",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "server",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host31",
+        "clab-node-longname": "clab-fdc-host31",
+        "clab-node-name": "host31",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "host32": {
+      "index": "6",
+      "shortname": "host32",
+      "longname": "clab-fdc-host32",
+      "fqdn": "host32.fdc.io",
+      "group": "server",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host32",
+      "kind": "linux",
+      "image": "wbitt/network-multitool:alpine-minimal",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::8",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "server",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/host32",
+        "clab-node-longname": "clab-fdc-host32",
+        "clab-node-name": "host32",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "leaf01": {
+      "index": "7",
+      "shortname": "leaf01",
+      "longname": "clab-fdc-leaf01",
+      "fqdn": "leaf01.fdc.io",
+      "group": "leaf",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/leaf01",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.2.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.21",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::11",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "leaf",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/leaf01",
+        "clab-node-longname": "clab-fdc-leaf01",
+        "clab-node-name": "leaf01",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+      ]
+    },
+    "leaf02": {
+      "index": "8",
+      "shortname": "leaf02",
+      "longname": "clab-fdc-leaf02",
+      "fqdn": "leaf02.fdc.io",
+      "group": "leaf",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/leaf02",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.2.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.22",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::9",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "leaf",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/leaf02",
+        "clab-node-longname": "clab-fdc-leaf02",
+        "clab-node-name": "leaf02",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+      ]
+    },
+    "leaf03": {
+      "index": "9",
+      "shortname": "leaf03",
+      "longname": "clab-fdc-leaf03",
+      "fqdn": "leaf03.fdc.io",
+      "group": "leaf",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/leaf03",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.2.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.23",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "leaf",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/leaf03",
+        "clab-node-longname": "clab-fdc-leaf03",
+        "clab-node-name": "leaf03",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+      ]
+    },
+    "spine01": {
+      "index": "10",
+      "shortname": "spine01",
+      "longname": "clab-fdc-spine01",
+      "fqdn": "spine01.fdc.io",
+      "group": "spine",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/spine01",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.2.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::a",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "spine",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/spine01",
+        "clab-node-longname": "clab-fdc-spine01",
+        "clab-node-name": "spine01",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+      ]
+    },
+    "spine02": {
+      "index": "11",
+      "shortname": "spine02",
+      "longname": "clab-fdc-spine02",
+      "fqdn": "spine02.fdc.io",
+      "group": "spine",
+      "labdir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/spine02",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.2.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.12",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::b",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "708e9ef",
+        "clab-mgmt-net-bridge": "br-7794d7cd951c",
+        "clab-node-group": "spine",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/Users/rares/Documents/bgp-hijacking/clab-fdc/spine02",
+        "clab-node-longname": "clab-fdc-spine02",
+        "clab-node-name": "spine02",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/mnt/c/Users/rares/Documents/bgp-hijacking/bgp-frr.clab.yml",
+        "containerlab": "fdc"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine01",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:c1:e4:ef",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf01",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:b1:3d:28",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine01",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:b2:18:8d",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf02",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:23:6b:ab",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine01",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:96:97:10",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf03",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:2e:f1:57",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine02",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:0b:e4:d7",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf01",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:da:f0:c3",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine02",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:f6:d8:2f",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf02",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:5e:e2:a2",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine02",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:2f:b4:2e",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf03",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:f8:73:11",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "host11",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:40:80:ab",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf01",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:31:c9:b4",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "host12",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:26:c6:07",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf01",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:8f:69:67",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "host21",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:d1:b5:7e",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf02",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:58:39:0c",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "host22",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:4a:2c:4c",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf02",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:26:74:59",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "host31",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:fb:38:0a",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf03",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:46:eb:2f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "host32",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:75:54:05",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf03",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:3a:89:9d",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine02",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:a7:03:ac",
+          "peer": "z"
+        },
+        "z": {
+          "node": "attacker",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:61:d9:9e",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

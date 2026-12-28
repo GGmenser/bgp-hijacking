@@ -1,0 +1,61 @@
+---
+attacker:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.99
+host11:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.8
+host12:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.9
+host21:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.10
+host22:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.13
+host31:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.6
+host32:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.7
+leaf01:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.21
+leaf02:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.22
+leaf03:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.23
+spine01:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.11
+spine02:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.12
