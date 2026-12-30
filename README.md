@@ -50,7 +50,7 @@ docker exec clab-fdc-spine02 vtysh -c "show bgp summary"
 ```
 - Host connections are up
 ```bash
-./host_connect_test.sh                                            # expect: all host<->host pings OK
+./host_connect_test.sh                                       
 ```
 
 ## 2. Baseline (before the hijack)
