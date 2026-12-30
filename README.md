@@ -2,7 +2,7 @@
 
 A sub-prefix BGP hijack, reproduced in an isolated Containerlab topology. The used topology is a spine-leaf data-centre + one attacker, based on the model from [martimy/clab-bgp-frr](https://github.com/martimy/clab-bgp-frr).
 
-Everything below runs in Docker containers on your own machine and are for demonstrative purpose only.
+Everything below runs in Docker containers on your own machine and is for demonstrative purpose only.
 
 ## Requirements
 
@@ -115,7 +115,7 @@ docker exec -it clab-fdc-host11 traceroute 192.168.31.2               # expect: 
 ```
 
 ## 5. Revert the hijack (restore baseline)
-We can use revert the hijack, using:
+We can revert the hijack, using:
 ```bash
 docker exec clab-fdc-attacker vtysh \
   -c "configure terminal" \
@@ -123,9 +123,10 @@ docker exec clab-fdc-attacker vtysh \
   -c "address-family ipv4 unicast" \
   -c "no network 192.168.31.0/25" \
   -c "exit-address-family" \
+  -c "exit" \
   -c "no ip route 192.168.31.0/25 Null0"
 ```
-And verifing that is gone with:
+And verify it's reverted with:
 ```bash
 docker exec clab-fdc-host11 ping -c 4 192.168.31.2   # expect: connectivity restored, 0% packet loss
 ```
