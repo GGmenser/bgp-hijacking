@@ -11,7 +11,7 @@ Everything below runs in Docker containers on your own machine and is for demons
 
 ## Topology
 
-![Lab topology with attacker node](img/topology.jpg)
+![Lab topology with attacker node](img/topology.png)
 
 - **spine01, spine02** (AS 65000) — core transit, each dual-homed to all three leaves
 - **leaf01** (AS 65001), **leaf02** (AS 65002), **leaf03** (AS 65003) — each carries two host subnets
@@ -50,7 +50,7 @@ docker exec clab-fdc-spine02 vtysh -c "show bgp summary"
 ```
 - Host connections are up
 ```bash
-./host_connect_test.sh                                       
+./host_connect_test.sh                                           
 ```
 
 ## 2. Baseline (before the hijack)
